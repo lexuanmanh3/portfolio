@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Portfolio Mạnh</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Modal -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal__header">
+      <h3 class="modal__title" id="modalTitle">Modal</h3>
+      <button class="modal__close" id="modalClose">✕</button>
+    </div>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="admin-layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__header">
+      <div class="sidebar__logo">Portfolio <span>Mạnh</span></div>
+      <div class="sidebar__tagline">Trang quản trị nội dung</div>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="sidebar__group-title">Tổng quan</div>
+      <div class="sidebar__item active" data-panel="dashboard"><span class="sidebar__item-icon">🏠</span>Dashboard</div>
+
+      <div class="sidebar__group-title">Nội dung chính</div>
+      <div class="sidebar__item" data-panel="hero"><span class="sidebar__item-icon">🌟</span>Trang chủ (Hero)</div>
+      <div class="sidebar__item" data-panel="about"><span class="sidebar__item-icon">👤</span>Giới thiệu</div>
+
+      <div class="sidebar__group-title">Dữ liệu động</div>
+      <div class="sidebar__item" data-panel="stats"><span class="sidebar__item-icon">📊</span>Số liệu thống kê</div>
+      <div class="sidebar__item" data-panel="skills"><span class="sidebar__item-icon">⚙️</span>Kỹ năng & Công cụ</div>
+      <div class="sidebar__item" data-panel="cases"><span class="sidebar__item-icon">📈</span>Case Study</div>
+      <div class="sidebar__item" data-panel="services"><span class="sidebar__item-icon">🚀</span>Dịch vụ</div>
+      <div class="sidebar__item" data-panel="testimonials"><span class="sidebar__item-icon">💬</span>Đánh giá KH</div>
+
+      <div class="sidebar__group-title">Cài đặt</div>
+      <div class="sidebar__item" data-panel="contact"><span class="sidebar__item-icon">📞</span>Thông tin liên hệ</div>
+      <div class="sidebar__item" data-panel="appearance"><span class="sidebar__item-icon">🎨</span>Giao diện & Màu sắc</div>
+      <div class="sidebar__item" data-panel="security"><span class="sidebar__item-icon">🔒</span>Đổi mật khẩu</div>
+    </nav>
+
+    <div class="sidebar__footer">
+      <div>Đăng nhập: <strong id="sidebarUser" style="color:#e2e8f0">admin</strong></div>
+      <button id="logoutBtn">🚪 Đăng xuất</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button id="sidebarToggle" style="background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--text-2);display:none">☰</button>
+        <span class="admin-topbar__title" id="topbarTitle">Dashboard</span>
+      </div>
+      <div class="admin-topbar__user">
+        Xin chào, <strong id="topbarUser">admin</strong>
+        &nbsp;·&nbsp;
+        <a href="/" target="_blank" style="color:var(--accent);font-size:0.8rem">Xem portfolio ↗</a>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- ========== PANEL: DASHBOARD ========== -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="section-head">
+          <div><h2>Tổng quan</h2><p>Quản lý toàn bộ nội dung website của bạn</p></div>
+          <a href="/" target="_blank" class="btn btn--outline btn--sm">Xem portfolio ↗</a>
+        </div>
+        <div class="card-grid-3 mb-3">
+          <div class="card dash-stat"><div class="dash-stat__icon">📁</div><div><div class="dash-stat__num" id="dash-cases">—</div><div class="dash-stat__lbl">Case Study</div></div></div>
+          <div class="card dash-stat"><div class="dash-stat__icon">🚀</div><div><div class="dash-stat__num" id="dash-services">—</div><div class="dash-stat__lbl">Dịch vụ</div></div></div>
+          <div class="card dash-stat"><div class="dash-stat__icon">💬</div><div><div class="dash-stat__num" id="dash-testis">—</div><div class="dash-stat__lbl">Đánh giá KH</div></div></div>
+        </div>
+        <div class="card">
+          <h3 style="font-family:var(--font-h);font-weight:700;margin-bottom:16px">Hướng dẫn nhanh</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">
+            <div style="padding:16px;background:var(--bg);border-radius:8px;cursor:pointer" onclick="showPanel('hero')">
+              <div style="font-size:1.5rem;margin-bottom:8px">🌟</div>
+              <strong style="font-size:0.9rem">Trang chủ</strong>
+              <p style="font-size:0.8rem;color:var(--text-2);margin-top:4px">Sửa tên, chức danh, câu định vị</p>
+            </div>
+            <div style="padding:16px;background:var(--bg);border-radius:8px;cursor:pointer" onclick="showPanel('cases')">
+              <div style="font-size:1.5rem;margin-bottom:8px">📈</div>
+              <strong style="font-size:0.9rem">Case Study</strong>
+              <p style="font-size:0.8rem;color:var(--text-2);margin-top:4px">Thêm/sửa dự án thực chiến</p>
+            </div>
+            <div style="padding:16px;background:var(--bg);border-radius:8px;cursor:pointer" onclick="showPanel('appearance')">
+              <div style="font-size:1.5rem;margin-bottom:8px">🎨</div>
+              <strong style="font-size:0.9rem">Màu sắc</strong>
+              <p style="font-size:0.8rem;color:var(--text-2);margin-top:4px">Đổi màu accent, theme mặc định</p>
+            </div>
+            <div style="padding:16px;background:var(--bg);border-radius:8px;cursor:pointer" onclick="showPanel('contact')">
+              <div style="font-size:1.5rem;margin-bottom:8px">📞</div>
+              <strong style="font-size:0.9rem">Liên hệ</strong>
+              <p style="font-size:0.8rem;color:var(--text-2);margin-top:4px">Cập nhật email, Zalo, LinkedIn</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== PANEL: HERO ========== -->
+      <div class="panel" id="panel-hero">
+        <div class="section-head"><div><h2>Trang chủ (Hero)</h2><p>Nội dung hiển thị đầu tiên khi khách ghé thăm</p></div></div>
+        <div class="card">
+          <form id="heroForm">
+            <div class="form-section">
+              <h3>Thông tin cá nhân</h3>
+              <div class="form-row">
+                <div class="form-group"><label>Tên của bạn *</label><input type="text" name="hero_name" placeholder="Mạnh" required></div>
+                <div class="form-group"><label>Số năm kinh nghiệm</label><input type="text" name="about_exp_years" placeholder="5+"></div>
+              </div>
+              <div class="form-group"><label>Chức danh</label><input type="text" name="hero_title" placeholder="Chuyên viên SEO · Technical SEO · Content Strategy"></div>
+              <div class="form-group"><label>Câu định vị (tagline)</label><textarea name="hero_tagline" placeholder="Tôi không chỉ đẩy từ khóa lên top..."></textarea></div>
+              <div class="form-group"><label>Avatar (emoji hoặc URL ảnh)</label><input type="text" name="hero_avatar" placeholder="🧑‍💻 hoặc /uploads/avatar.jpg"></div>
+            </div>
+
+            <div class="form-section">
+              <h3>Huy hiệu nổi (3 badge)</h3>
+              <div class="form-row-3">
+                <div class="form-group"><label>Badge 1 — Giá trị</label><input type="text" name="hero_badge1_val" placeholder="+312%"></div>
+                <div class="form-group"><label>Badge 1 — Nhãn</label><input type="text" name="hero_badge1_lbl" placeholder="Organic Traffic"></div>
+                <div></div>
+              </div>
+              <div class="form-row-3">
+                <div class="form-group"><label>Badge 2 — Giá trị</label><input type="text" name="hero_badge2_val" placeholder="#1"></div>
+                <div class="form-group"><label>Badge 2 — Nhãn</label><input type="text" name="hero_badge2_lbl" placeholder="Google Rankings"></div>
+                <div></div>
+              </div>
+              <div class="form-row-3">
+                <div class="form-group"><label>Badge 3 — Giá trị</label><input type="text" name="hero_badge3_val" placeholder="850+"></div>
+                <div class="form-group"><label>Badge 3 — Nhãn</label><input type="text" name="hero_badge3_lbl" placeholder="Keywords Top 3"></div>
+                <div></div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>SEO website</h3>
+              <div class="form-group"><label>Tiêu đề trang (title tag)</label><input type="text" name="site_title" placeholder="Portfolio Mạnh — Chuyên viên SEO"></div>
+              <div class="form-group"><label>Mô tả (meta description)</label><textarea name="site_description" style="height:70px" placeholder="Chuyên viên SEO 5+ năm kinh nghiệm..."></textarea></div>
+            </div>
+
+            <button type="submit" class="btn btn--primary">💾 Lưu thay đổi</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ========== PANEL: ABOUT ========== -->
+      <div class="panel" id="panel-about">
+        <div class="section-head"><div><h2>Giới thiệu</h2><p>Câu chuyện và triết lý làm SEO</p></div></div>
+        <div class="card">
+          <form id="aboutForm">
+            <p class="text-muted mb-3">Nhập mỗi đoạn văn trên một dòng. Nhấn Enter để xuống dòng giữa các đoạn.</p>
+            <div class="form-group"><label>Các đoạn văn (mỗi đoạn = 1 dòng)</label><textarea name="about_paragraphs_raw" style="height:200px" placeholder="Đoạn 1&#10;Đoạn 2&#10;Đoạn 3"></textarea></div>
+            <div class="form-group"><label>Footer tagline</label><input type="text" name="footer_tagline" placeholder="Chuyên viên SEO giúp doanh nghiệp tăng trưởng bền vững..."></div>
+            <button type="submit" class="btn btn--primary">💾 Lưu thay đổi</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ========== PANEL: STATS ========== -->
+      <div class="panel" id="panel-stats">
+        <div class="section-head">
+          <div><h2>Số liệu thống kê</h2><p>Counter đếm động trên trang portfolio</p></div>
+          <button class="btn btn--primary btn--sm" onclick="openStatModal()">+ Thêm mới</button>
+        </div>
+        <div class="card">
+          <table class="data-table"><thead><tr><th>Icon</th><th>Số</th><th>Hậu tố</th><th>Nhãn</th><th>Thứ tự</th><th>Hành động</th></tr></thead>
+          <tbody id="stats-table-body"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ========== PANEL: SKILLS ========== -->
+      <div class="panel" id="panel-skills">
+        <div class="section-head">
+          <div><h2>Kỹ năng & Công cụ</h2><p>Quản lý kỹ năng SEO và công cụ sử dụng</p></div>
+        </div>
+        <div class="card mb-3">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h3 style="font-family:var(--font-h);font-weight:700">Kỹ năng</h3>
+            <button class="btn btn--primary btn--sm" onclick="openSkillModal()">+ Thêm kỹ năng</button>
+          </div>
+          <table class="data-table"><thead><tr><th>Icon</th><th>Tên kỹ năng</th><th>Tags</th><th>TT</th><th>Hành động</th></tr></thead>
+          <tbody id="skills-table-body"></tbody></table>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h3 style="font-family:var(--font-h);font-weight:700">Công cụ SEO</h3>
+            <button class="btn btn--primary btn--sm" onclick="openToolModal()">+ Thêm công cụ</button>
+          </div>
+          <table class="data-table"><thead><tr><th>Icon</th><th>Tên công cụ</th><th>TT</th><th>Hành động</th></tr></thead>
+          <tbody id="tools-table-body"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ========== PANEL: CASE STUDIES ========== -->
+      <div class="panel" id="panel-cases">
+        <div class="section-head">
+          <div><h2>Case Study</h2><p>Kết quả thực chiến — trái tim của portfolio</p></div>
+          <button class="btn btn--primary btn--sm" onclick="openCaseModal()">+ Thêm case study</button>
+        </div>
+        <div class="card">
+          <table class="data-table"><thead><tr><th>Ngành</th><th>Tên dự án</th><th>Domain</th><th>TT</th><th>Hiện</th><th>Hành động</th></tr></thead>
+          <tbody id="cases-table-body"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ========== PANEL: SERVICES ========== -->
+      <div class="panel" id="panel-services">
+        <div class="section-head">
+          <div><h2>Dịch vụ</h2><p>Các gói dịch vụ SEO của bạn</p></div>
+          <button class="btn btn--primary btn--sm" onclick="openServiceModal()">+ Thêm dịch vụ</button>
+        </div>
+        <div class="card">
+          <table class="data-table"><thead><tr><th>Icon</th><th>Tên dịch vụ</th><th>Giá</th><th>Nổi bật</th><th>TT</th><th>Hành động</th></tr></thead>
+          <tbody id="services-table-body"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ========== PANEL: TESTIMONIALS ========== -->
+      <div class="panel" id="panel-testimonials">
+        <div class="section-head">
+          <div><h2>Đánh giá khách hàng</h2><p>Nhận xét từ khách hàng đã làm việc cùng</p></div>
+          <button class="btn btn--primary btn--sm" onclick="openTestiModal()">+ Thêm đánh giá</button>
+        </div>
+        <div class="card">
+          <table class="data-table"><thead><tr><th>Avatar</th><th>Tên KH</th><th>Chức vụ</th><th>★</th><th>TT</th><th>Hiện</th><th>Hành động</th></tr></thead>
+          <tbody id="testis-table-body"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ========== PANEL: CONTACT ========== -->
+      <div class="panel" id="panel-contact">
+        <div class="section-head"><div><h2>Thông tin liên hệ</h2><p>Cập nhật kênh liên lạc hiển thị trên portfolio</p></div></div>
+        <div class="card">
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group"><label>Email *</label><input type="email" name="contact_email" placeholder="ban@email.com"></div>
+              <div class="form-group"><label>Số điện thoại</label><input type="text" name="contact_phone" placeholder="0912 345 678"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Zalo (SĐT)</label><input type="text" name="contact_zalo" placeholder="0912 345 678"></div>
+              <div class="form-group"><label>LinkedIn URL</label><input type="text" name="contact_linkedin" placeholder="linkedin.com/in/manhseo"></div>
+            </div>
+            <div class="form-group"><label>Facebook URL</label><input type="text" name="contact_facebook" placeholder="fb.com/manhseo"></div>
+            <button type="submit" class="btn btn--primary">💾 Lưu thay đổi</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ========== PANEL: APPEARANCE ========== -->
+      <div class="panel" id="panel-appearance">
+        <div class="section-head"><div><h2>Giao diện & Màu sắc</h2><p>Tùy chỉnh màu accent và theme mặc định</p></div></div>
+        <div class="card">
+          <form id="appearanceForm">
+            <div class="form-section">
+              <h3>Màu Accent (màu nhấn chủ đạo)</h3>
+              <p class="text-muted mb-3">Màu này xuất hiện ở nút, highlight, icon, đường gạch chân... trên toàn bộ portfolio.</p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Màu accent — Light Mode</label>
+                  <div class="color-preview-row">
+                    <input type="color" name="accent_light" value="#16a34a" style="flex-shrink:0">
+                    <input type="text" name="accent_light_hex" placeholder="#16a34a" style="font-family:monospace">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Màu accent — Dark Mode</label>
+                  <div class="color-preview-row">
+                    <input type="color" name="accent_dark" value="#22c55e" style="flex-shrink:0">
+                    <input type="text" name="accent_dark_hex" placeholder="#22c55e" style="font-family:monospace">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Theme mặc định</h3>
+              <p class="text-muted mb-3">Theme hiển thị cho khách lần đầu truy cập (trước khi họ tự chọn).</p>
+              <div style="display:flex;gap:16px">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px 20px;border:2px solid var(--border);border-radius:10px;font-weight:600">
+                  <input type="radio" name="default_theme" value="light" style="accent-color:var(--accent)"> ☀️ Light Mode
+                </label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px 20px;border:2px solid var(--border);border-radius:10px;font-weight:600">
+                  <input type="radio" name="default_theme" value="dark"  style="accent-color:var(--accent)"> 🌙 Dark Mode
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary">💾 Lưu cài đặt giao diện</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ========== PANEL: SECURITY ========== -->
+      <div class="panel" id="panel-security">
+        <div class="section-head"><div><h2>Đổi mật khẩu</h2><p>Cập nhật mật khẩu đăng nhập admin</p></div></div>
+        <div class="card" style="max-width:480px">
+          <form id="passwordForm">
+            <div class="form-group"><label>Mật khẩu hiện tại *</label><input type="password" name="current_password" required></div>
+            <div class="form-group"><label>Mật khẩu mới * (tối thiểu 8 ký tự)</label><input type="password" name="new_password" required minlength="8"></div>
+            <div class="form-group"><label>Xác nhận mật khẩu mới *</label><input type="password" name="confirm_password" required></div>
+            <button type="submit" class="btn btn--primary">🔒 Đổi mật khẩu</button>
+          </form>
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </main>
+</div>
+
+<script src="/admin/js/admin.js"></script>
+</body>
+</html>
